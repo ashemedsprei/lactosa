@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in to Bluebook</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #cfe0d5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    .card {
+      background-color: #ffffff;
+      padding: 28px 32px;         /* smaller padding */
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      text-align: center;
+      min-width: 320px;           /* smaller width */
+      max-width: 385px;           /* smaller width */
+      margin: 80px auto;
+      max-height: 323px;
+      min-height: 323px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: lighter ;
+      margin-bottom: 10px; /* Space between the title and input fields */
+      text-align: center;
+      color: #000000; /* Black text color */
+      letter-spacing: -0.2px; /* Adjust the spacing between letters */
+      line-height: 1.2; /* Adjust the line height for better vertical spacing */
+      margin-top: -4px;
+      font-family: 'Arial', sans-serif; /* Adjust font-family */
+      word-spacing: 1px;  /* Adds space between the words */
+    }
+    .card1 {
+      font-family: 'Arial', sans-serif; /* Adjust font-family */
+      font-size: 32px; /* Font size for the text */
+      font-weight: Light; /* Regular font weight */
+      color: #000000; /* Black text color */
+      letter-spacing: -1px; /* Adjust the spacing between letters */
+      line-height: 1.2; /* Adjust the line height for better vertical spacing */
+      margin-bottom: 20px;
+    }
+
+    .form-input {
+      padding: 14px;
+      margin-bottom: 11.5px;
+      margin-left: -8px;
+      border-radius: 6px;
+      border: 1px solid #c7c7c7;
+      font-size: 14px;
+      outline: none;
+      width: 336.5px;
+      align-content: center;
+      border: 1px solid #000000;  /* Example: 2px solid black border */
+    }
+
+    .form-input:focus {
+      box-shadow: 0 0 0 2px rgba(74, 125, 184, 0.2);
+      border: 2px solid #000000;  /* Example: 2px solid black border */
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.3);  /* Increase the size of the checkbox by 1.5x */
+      margin-left: -6px;
+      margin-top: -2px;
+    }
+
+    .span1{
+      margin-top: -6px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      color: #5d5c5c;
+      
+    } 
+    .terms-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      margin: 6px 0 14px;
+      text-align: left;
+    }
+
+    .terms-row a {
+      color: #2467c8;
+      text-decoration: none;
+    }
+
+    .terms-row a:hover {
+      text-decoration: underline;
+    }
+
+    #btn-continue {
+      width: 337px;
+      padding: 11px 0;
+      border-radius: 30px;
+      border: 2px solid #000000;
+      background-color: #f2f2f2;
+      color: #cccaca;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+      margin-left: -8px;
+      height: 48px;
+      margin-top: 2px;
+      cursor: not-allowed;
+    }
+
+    #btn-continue.enabled {
+      background-color: #FFC107;  /* Yellow background when enabled */
+      color: rgb(0, 0, 0);               /* White text */
+      cursor: pointer;           /* Change cursor to pointer */
+    }
+    .footer {
+      margin-top: 8px;
+      font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+      font-size: 12px;
+      color: #666;
+      font-style: italic;           /* Make the text italic */
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        min-width: 90%;
+        max-width: 90%;
+        padding: 24px 18px;
+      }
+    }
+
+  
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Log in to Bluebook</h1>
+    <input 
+      type="text"
+      class="form-input"
+      placeholder="First Name"
+      name="firstName"
+      style="margin-top: 5px;"
+      id="first-name"
+    />
+
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Last Name"
+      name="lastName"
+      id="last-name"
+    />
+
+    <label class="terms-row">
+      <input type="checkbox" checked id="terms-checkbox" />
+      <span class="span1">
+        I accept the
+        <a href="#"><u>Terms &amp; Privacy Policy</u></a>
+      </span>
+    </label>
+
+    <button id="btn-continue" disabled onclick="window.location.href='6-number.html'">Continue</button>
+
+    <div class="footer">Powered by College Board 2025</div>
+  </div>
+  <script>
+    const firstNameInput = document.getElementById('first-name');
+    const lastNameInput = document.getElementById('last-name');
+    const continueButton = document.getElementById('btn-continue');
+
+    // Enable only if First = "Baimyrza" and Last = "Abdirassil"
+    function toggleButtonState() {
+      const first = firstNameInput.value.trim();
+      const last = lastNameInput.value.trim();
+
+      if (first === 'Nurislam' && last === 'Yerzhigit') {
+        continueButton.classList.add('enabled');
+        continueButton.disabled = false;
+      } else {
+        continueButton.classList.remove('enabled');
+        continueButton.disabled = true;
+      }
+    }
+
+    firstNameInput.addEventListener('input', toggleButtonState);
+    lastNameInput.addEventListener('input', toggleButtonState);
+  </script>
+</body>
+</html>
